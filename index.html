@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Загадок для Ума</title>
+    <meta name="theme-color" content="#0a0a2a">
+    <meta name="description" content="50 сложных загадок для проверки интеллекта">
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    
+    <!-- Библиотеки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230a0a2a' stroke='%2300ffff' stroke-width='3'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='%2300ffff' font-family='Arial'%3E🧠%3C/text%3E%3C/svg%3E">
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Анимированные созвездия -->
+    <div class="constellations"></div>
+    
+    <!-- Заставка -->
+    <div class="splash-screen animate__animated animate__fadeIn">
+        <div class="brain-icon">🧠</div>
+        <div class="splash-text">Проверь свой интеллект...</div>
+        <div class="splash-subtext">50 загадок одна сложнее другой</div>
+    </div>
+    
+    <!-- Основной контент -->
+    <div class="main-page">
+        <h1><span class="handwriting">50</span> загадок для ума <span class="brain">🧠</span></h1>
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-label">Пройдено:</span>
+                <span class="stat-value" id="completed-count">0</span>
+                <span class="stat-total">/50</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Сложность:</span>
+                <span class="stat-value" id="difficulty-indicator">⚡</span>
+            </div>
+        </div>
+        <div class="levels-grid"></div>
+    </div>
+    
+    <!-- Модальное окно загадки -->
+    <div class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Загадка <span id="current-level">1</span>/50</h2>
+                <div class="close-btn">✕</div>
+            </div>
+            <div class="modal-content">
+                <div class="difficulty-badge" id="difficulty-badge">⚡ Средняя</div>
+                <div class="modal-riddle" id="riddle-text">Загадка...</div>
+                <div class="options-container" id="options-container">
+                    <!-- Варианты ответов будут добавляться динамически -->
+                </div>
+                <div class="feedback-message" id="feedback-message"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Аудио -->
+    <audio id="bgMusic" loop>
+        <source src="assets/audio/your_song.mp3" type="audio/mpeg">
+    </audio>
+    <div class="music-control">🎵</div>
+
+    <div class="reset-container">
+        <button onclick="resetProgress()" class="reset-btn" title="Сбросить прогресс">
+            <span class="reset-icon">🔄</span> 
+            <span class="reset-text">Сбросить прогресс</span>
+        </button>
+    </div>
+    
+    <!-- Скрипты -->
+    <script src="script.js"></script>
+</body>
+</html>

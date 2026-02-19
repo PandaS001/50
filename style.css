@@ -1,0 +1,543 @@
+/* Основные переменные - неоновая тема */
+:root {
+    --primary-color: #00ffff;
+    --primary-glow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+    --secondary-color: #4d4dff;
+    --text-color: #e0e0ff;
+    --light-bg: #0a0a1a;
+    --shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+    --dark-bg: #050510;
+    --success-color: #00ff9d;
+    --success-glow: 0 0 10px #00ff9d, 0 0 20px #00ff9d;
+    --error-color: #ff4d4d;
+    --error-glow: 0 0 10px #ff4d4d, 0 0 20px #ff4d4d;
+}
+
+/* Базовые стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, #000000, #0a0a2a, #000033, #000000);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Анимированные созвездия */
+.constellations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.constellation {
+    position: absolute;
+    opacity: 0;
+    animation: fallingStar linear infinite;
+    filter: drop-shadow(0 0 5px #00ffff) drop-shadow(0 0 10px #4d4dff);
+}
+
+@keyframes fallingStar {
+    0% {
+        top: -10%;
+        transform: translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% { 
+        opacity: 1; 
+    }
+    90% { 
+        opacity: 1; 
+    }
+    100% {
+        top: 110%;
+        transform: translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Глитч-эффект */
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+/* Заставка */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+}
+
+.brain-icon {
+    font-size: 120px;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+    filter: drop-shadow(0 0 20px #00ffff);
+}
+
+.splash-text {
+    margin-top: 20px;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: center;
+    max-width: 80%;
+    text-shadow: var(--primary-glow);
+    animation: glitch 3s infinite;
+}
+
+.splash-subtext {
+    margin-top: 10px;
+    font-size: 18px;
+    color: var(--secondary-color);
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* Основная страница */
+.main-page {
+    display: none;
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-page h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    text-shadow: var(--primary-glow);
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.handwriting {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+.brain {
+    animation: pulse 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px #00ffff);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Статистика */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid var(--primary-color);
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+.stat-label {
+    color: var(--secondary-color);
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.stat-value {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+.stat-total {
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+/* Сетка уровней */
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.level-btn {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    border: 2px solid var(--primary-color);
+    background: rgba(0, 10, 20, 0.8);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.1);
+    position: relative;
+    backdrop-filter: blur(2px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.level-btn:hover:not(.completed) {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: var(--primary-glow);
+    background: rgba(0, 255, 255, 0.1);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.level-btn.completed {
+    background: rgba(0, 255, 157, 0.2);
+    color: #00ff9d;
+    border-color: #00ff9d;
+    box-shadow: var(--success-glow);
+    cursor: default;
+}
+
+.level-btn.completed::after {
+    content: "✓";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 1rem;
+    color: #00ff9d;
+    text-shadow: var(--success-glow);
+}
+
+.difficulty-dot {
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+/* Модальное окно */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+    backdrop-filter: blur(5px);
+}
+
+.modal {
+    background: rgba(10, 10, 30, 0.95);
+    border-radius: 15px;
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: var(--primary-glow);
+    border: 2px solid var(--primary-color);
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 0;
+    text-shadow: 0 0 5px var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: transform 0.2s, text-shadow 0.2s;
+}
+
+.close-btn:hover {
+    transform: scale(1.2);
+    text-shadow: var(--primary-glow);
+}
+
+.difficulty-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.difficulty-easy {
+    background: rgba(0, 255, 0, 0.2);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.difficulty-medium {
+    background: rgba(255, 255, 0, 0.2);
+    color: #ffff00;
+    border: 1px solid #ffff00;
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.3);
+}
+
+.difficulty-hard {
+    background: rgba(255, 0, 0, 0.2);
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.difficulty-expert {
+    background: rgba(255, 0, 255, 0.2);
+    color: #ff00ff;
+    border: 1px solid #ff00ff;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.modal-riddle {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--text-color);
+    font-family: 'Rajdhani', sans-serif;
+}
+
+/* Контейнер с вариантами ответов */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-btn {
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    box-shadow: var(--primary-glow);
+    background: rgba(0, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.option-btn.selected-correct {
+    background: rgba(0, 255, 157, 0.2);
+    border-color: #00ff9d;
+    color: #00ff9d;
+    box-shadow: var(--success-glow);
+}
+
+.option-btn.selected-wrong {
+    background: rgba(255, 77, 77, 0.2);
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+    box-shadow: var(--error-glow);
+}
+
+.option-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.option-prefix {
+    display: inline-block;
+    width: 30px;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Сообщение обратной связи */
+.feedback-message {
+    text-align: center;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    min-height: 50px;
+}
+
+.feedback-success {
+    color: #00ff9d;
+    text-shadow: var(--success-glow);
+}
+
+.feedback-error {
+    color: #ff4d4d;
+    text-shadow: var(--error-glow);
+}
+
+/* Контроль музыки */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: var(--primary-glow);
+    z-index: 100;
+    transition: all 0.3s;
+    user-select: none;
+    color: var(--primary-color);
+}
+
+.music-control:hover {
+    transform: scale(1.1);
+    background: var(--primary-color);
+    color: black;
+}
+
+/* Кнопка сброса */
+.reset-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+    padding: 0 20px;
+}
+
+.reset-btn {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.1);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(2px);
+}
+
+.reset-btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+    transform: translateY(-3px);
+    box-shadow: var(--primary-glow);
+}
+
+.reset-btn:hover .reset-icon {
+    transform: rotate(180deg);
+}
+
+.reset-btn.reset-success {
+    background: rgba(0, 255, 157, 0.2);
+    border-color: #00ff9d;
+    color: #00ff9d;
+}
+
+/* Адаптация под мобильные */
+@media (max-width: 600px) {
+    .levels-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    
+    .modal {
+        padding: 20px;
+    }
+    
+    .main-page h1 {
+        font-size: 2rem;
+    }
+    
+    .splash-text {
+        font-size: 24px;
+    }
+    
+    .brain-icon {
+        font-size: 80px;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 20px;
+    }
+    
+    .option-btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
